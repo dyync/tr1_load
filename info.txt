@@ -1,0 +1,23 @@
+docker ps -a
+docker rm trellis3d
+
+docker build -t trellis3d-custom .
+docker run -it --name trellis3d -p 7860:7860 trellis3d-custom
+
+docker run -it \
+  --name trellis3daw \
+  -p 7860:7860 \
+  --runtime=nvidia \
+  --gpus all \
+  -v /root/test4:/app/data \
+  samueltagliabracci/trellis3d-ubuntu22:latest
+
+
+
+xoo4foo/tr1
+docker pull samueltagliabracci/trellis3d-ubuntu22:latest
+docker pull samueltagliabracci/trellis3d-ubuntu22:latest
+docker tag samueltagliabracci/trellis3d-ubuntu22:latest xoo4foo/tr1
+docker login
+https://login.docker.com/activate
+docker push xoo4foo/tr1:latest
